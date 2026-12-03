@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Política de privacidad · Medicina AI Studio</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header><b>Medicina AI Studio</b><a href="index.html">Inicio</a><a href="privacidad.html">Política de privacidad</a><a href="terminos.html">Condiciones del servicio</a></header>
+<main>
+<h1>Política de privacidad</h1>
+<p class="fecha">Vigente desde el 3 de diciembre de 2026.</p>
+
+<h2>1. Quién usa la aplicación</h2>
+<p>Medicina AI Studio («la aplicación») es una herramienta de escritorio privada para Windows. La usa solo el titular del
+canal de YouTube «Medicina al Día» para gestionar su propio canal. No ofrece cuentas a otras personas, no opera
+servidores propios y no recoge datos de los espectadores del canal más allá de las estadísticas agregadas que YouTube
+Analytics proporciona al titular.</p>
+
+<h2>2. Datos de Google y YouTube a los que accede</h2>
+<p>Con el permiso del titular (OAuth 2.0), la aplicación accede a la cuenta de YouTube del canal propio con estos
+permisos:</p>
+<table>
+<tr><th>Permiso</th><th>Datos</th><th>Uso</th></tr>
+<tr><td><code>youtube.readonly</code></td><td>Identificador y nombre del canal, lista y títulos de sus vídeos, estado de procesamiento.</td><td>Comprobar que la cuenta autorizada es la del canal, evitar subir dos veces el mismo vídeo y seguir su procesamiento.</td></tr>
+<tr><td><code>yt-analytics.readonly</code></td><td>Estadísticas agregadas del canal: visualizaciones, tiempo de visualización, retención, fuentes de tráfico, países, impresiones y CTR. No incluye ingresos.</td><td>Mostrarlas al titular en el panel local y orientar el calendario editorial del canal.</td></tr>
+<tr><td><code>youtube.upload</code></td><td>Vídeos y miniaturas producidos por la aplicación.</td><td>Subirlos al canal propio, en privado de entrada.</td></tr>
+<tr><td><code>youtube.force-ssl</code></td><td>Subtítulos, listas de reproducción, fecha de publicación y visibilidad de los vídeos propios.</td><td>Completar y programar los vídeos subidos, solo con autorización expresa del titular.</td></tr>
+</table>
+<p>Además, con una clave de API (sin acceso a la cuenta), la aplicación consulta datos <b>públicos</b> de YouTube
+(títulos y estadísticas públicas de vídeos y canales) para investigar temas. No calcula métricas derivadas con datos de
+otros canales.</p>
+
+<h2>3. Cómo se usan</h2>
+<ul>
+<li>Solo para las funciones descritas: comprobar el canal, mostrar sus estadísticas al titular, elegir temas y subir,
+completar y programar los vídeos del propio canal.</li>
+<li>Nada se publica sin una autorización expresa del titular, registrada en el equipo (por vídeo, por lote o por un
+periodo máximo de 30 días, revocable en cualquier momento). Las subidas son privadas de entrada.</li>
+<li>Los datos <b>no se venden</b>, no se ceden ni se transfieren a terceros, no se usan para publicidad y no se usan para
+entrenar modelos de inteligencia artificial.</li>
+<li>El uso y la transferencia de la información recibida de las API de Google se ajustan a la
+<a href="https://developers.google.com/terms/api-services-user-data-policy" rel="noopener">Política de datos de usuario de los servicios de API de Google</a>,
+incluidos los requisitos de uso limitado, y a las
+<a href="https://developers.google.com/youtube/terms/developer-policies" rel="noopener">políticas para desarrolladores de los servicios de la API de YouTube</a>.</li>
+</ul>
+
+<h2>4. Dónde se guardan y durante cuánto tiempo</h2>
+<ul>
+<li><b>Solo en el equipo del titular.</b> La aplicación no tiene servidor ni base de datos en la nube. Su panel de
+control funciona en el propio equipo (<code>127.0.0.1</code>) y no es accesible desde Internet.</li>
+<li><b>Credenciales y tokens de acceso:</b> cifrados con la protección de datos de Windows (DPAPI), en la carpeta de
+datos de la aplicación del usuario de Windows, fuera de cualquier repositorio de código. Nunca se muestran en el panel.</li>
+<li><b>Estadísticas de YouTube Analytics:</b> se guardan localmente, caducan a los 30 días y se eliminan automáticamente
+en el siguiente uso de la aplicación; se borran de inmediato si el titular revoca el acceso.</li>
+<li><b>Datos públicos de YouTube</b> usados para investigar temas: caché local que caduca a los 30 días y se elimina automáticamente en el siguiente uso de la aplicación.</li>
+<li><b>Registro de publicación:</b> identificadores de los vídeos subidos, su estado, la huella SHA-256 de cada archivo
+y las autorizaciones del titular, para evitar duplicados y poder reanudar subidas. Se guarda localmente.</li>
+<li>El código fuente y los guiones se guardan en un repositorio privado del titular; los tokens, las credenciales y las
+estadísticas del canal están excluidos de él.</li>
+</ul>
+
+<h2>5. Otros servicios que intervienen</h2>
+<ul>
+<li><b>Claude (Anthropic):</b> la aplicación usa Claude Code en el equipo del titular, con su suscripción personal, para
+redactar guiones y revisar su base científica. Claude recibe el tema, las referencias científicas y los textos del
+guion. <b>No recibe tokens de acceso, credenciales ni estadísticas de YouTube Analytics</b>: la configuración de la
+aplicación le prohíbe leer esas carpetas. Anthropic trata esos textos según sus propias condiciones.</li>
+<li><b>PubMed (NCBI):</b> se consultan términos de búsqueda médicos para encontrar evidencia científica. No se envían
+datos de YouTube.</li>
+<li><b>Imágenes y voz:</b> se generan en el propio equipo, sin enviar datos a servicios externos.</li>
+<li><b>Esta web</b> se aloja en GitHub Pages; GitHub puede registrar datos técnicos de las visitas (como la dirección IP)
+según su propia política. La web no usa cookies ni herramientas de analítica.</li>
+</ul>
+
+<h2>6. Revocar el acceso y borrar los datos</h2>
+<ul>
+<li>Desde la aplicación: <code>python -m medai youtube revocar --perfil lectura --confirmo</code> (o
+<code>--perfil publicacion</code>). Revoca el permiso en Google, borra el token del equipo y, en el caso de la lectura,
+borra las estadísticas guardadas.</li>
+<li>Desde la cuenta de Google, en cualquier momento:
+<a href="https://myaccount.google.com/connections" rel="noopener">myaccount.google.com/connections</a>
+(también <a href="https://security.google.com/settings/security/permissions" rel="noopener">security.google.com/settings/security/permissions</a>).
+La aplicación detecta en su siguiente uso que el permiso ya no es válido y borra el token local.</li>
+<li>Los vídeos ya subidos permanecen en el canal y se gestionan desde YouTube Studio; la aplicación nunca los borra.</li>
+</ul>
+
+<h2>7. YouTube y Google</h2>
+<p>Al usar las funciones de YouTube de la aplicación se aplican los
+<a href="https://www.youtube.com/t/terms" rel="noopener">Términos del servicio de YouTube</a> y la
+<a href="https://policies.google.com/privacy" rel="noopener">Política de privacidad de Google</a>.</p>
+
+<h2>8. Menores</h2>
+<p>La aplicación y el canal se dirigen a personas adultas. Los vídeos se declaran como «no creados para niños».</p>
+
+<h2>9. Cambios y contacto</h2>
+<p>Cualquier cambio de esta política se publicará en esta página con su nueva fecha. Para cualquier consulta sobre
+privacidad, abre una incidencia en el
+<a href="https://github.com/juliocesarnick2/juliocesarnick2.github.io/issues" rel="noopener">repositorio público de estas páginas</a>.</p>
+</main>
+<footer>Medicina AI Studio · <a href="terminos.html">Condiciones del servicio</a> · <a href="index.html">Inicio</a></footer>
+</body>
+</html>
